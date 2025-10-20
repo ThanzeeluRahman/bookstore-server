@@ -42,3 +42,25 @@ exports.getHomeBooks= async(req,res)=>{
         res.status(500).json(err)
     }
 }
+
+//get All books
+
+exports.getAllBooks= async(req,res)=>{
+    console.log("inside 🤣 GetAllBooks");
+    const email =req.payload
+    try {
+        const allBooks = await books.find({userMail:{$ne:email}})
+        console.log(allBooks);
+        
+        res.status(200).json(allBooks)
+    } catch (err) {
+        res.status(500).json(err)
+    }
+}
+
+//view book 
+
+exports.viewBookController =async(req,res)=>{
+    console.log("inside 🤣 viewBookController");
+    
+}

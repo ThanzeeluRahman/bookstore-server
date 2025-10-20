@@ -23,3 +23,15 @@ router.get("/home-books",bookController.getHomeBooks)
 
 module.exports = router
 
+//get all book
+
+router.get("/all-books",jwtMiddleware,bookController.getAllBooks)
+
+module.exports = router
+
+//view book
+
+router.get("/books/view/:id",jwtMiddleware,bookController.viewBookController)
+
+module.exports = router
+
