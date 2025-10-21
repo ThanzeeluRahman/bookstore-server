@@ -17,6 +17,9 @@ bookstoreServer.use(express.json())
 //enable router
 bookstoreServer.use(router)
 
+
+bookstoreServer.use('/uploads',express.static('./uploads'))
+
 // create port for our application
 const PORT = 3000
 

@@ -31,7 +31,7 @@ module.exports = router
 
 //view book
 
-router.get("/books/view/:id",jwtMiddleware,bookController.viewBookController)
+router.get("/books/:id/view",jwtMiddleware,bookController.viewBookController)
 
 module.exports = router
 

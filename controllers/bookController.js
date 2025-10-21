@@ -62,5 +62,12 @@ exports.getAllBooks= async(req,res)=>{
 
 exports.viewBookController =async(req,res)=>{
     console.log("inside 🤣 viewBookController");
-    
+    const {id} = req.params
+    console.log(id);
+    try {
+        const viewBook= await books.findById({_id:id})
+        res.status(200).json(viewBook)
+    } catch (err) {
+        res.status(500).json(err)
+    }
 }
