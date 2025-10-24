@@ -33,5 +33,17 @@ module.exports = router
 
 router.get("/books/:id/view",jwtMiddleware,bookController.viewBookController)
 
+//get user book
+
+router.get('/user-books',jwtMiddleware,bookController.getAllUserBooksController)
+
+//get user bought book
+
+router.get('/user-bought-books',jwtMiddleware,bookController.getAllUserBoughtBooksController)
+
+//delete user book
+
+router.delete('/user-books/:id/remove',jwtMiddleware,bookController.deleteUserBookController)
+
 module.exports = router
 
